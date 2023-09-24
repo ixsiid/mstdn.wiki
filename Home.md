@@ -4,3 +4,5 @@ Welcome to the mstdn wiki!
 - webfingerエンドポイントは.well-known直下でないといけないのか
 
   https://tex2e.github.io/rfc-translater/html/rfc7033.html
+
+  > The path component of a WebFinger URI MUST be the well-known path "/.well-known/webfinger". A WebFinger URI MUST contain a query component that encodes the query target and optional link relation types as specified in Section 4.1.
