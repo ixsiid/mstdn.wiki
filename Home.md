@@ -11,3 +11,9 @@ Welcome to the mstdn wiki!
 - 単一のLambda関数に、/users/{id}/inbox, outbox, key は、API Gatewayから、/.well-known/webfinger はCloudFrontから飛ばすことができるか
   1. API Gateway経由でアクセスする場合、ベースPathとステージ名を同一にする制限でうまくいかない。.well-knownは、ドットが含まれておりステージ名にできない
   2. LambdaのWebエンドポイントを使う場合、可能だがエンドポイントが公開されてしまう
+
+
+#### API Gateway
+- デフォルトのエンドポイント
+
+  カスタムドメインを利用する場合は、無効にすることができる。CloudFrontを用いる場合は有効にする必要がある。
