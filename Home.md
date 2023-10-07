@@ -12,6 +12,23 @@ Welcome to the mstdn wiki!
   1. API Gateway経由でアクセスする場合、ベースPathとステージ名を同一にする制限でうまくいかない。.well-knownは、ドットが含まれておりステージ名にできない
   2. LambdaのWebエンドポイントを使う場合、可能だがエンドポイントが公開されてしまう
 
+- webfingerをActivityPub用lambda関数を呼び出すためのちょっとしたハック
+  - 通常の、Cloudfront, API Gateway, Lambda関数をセットアップする
+    - Lambda関数：割愛
+    - API Gateway: ステージ名を users に
+    - Cloudfront
+      - オリジンパス空白
+      - ビヘイビアパスパターン /users/*
+    この時点で、/users/{id}/* は正常に処理される
+  - Cloudfront, API Gatewayに次の内容を追加する
+    - Cloudfront
+      - オリジンパス /users
+      - ビヘイビアパスパターン /.well-known/webfinger
+    - API Gateway
+      - Routesに /.well-known/webfinger を追加。IntegrationをLambda関数に
+
+  ブラウザで /.well-known/webfinger にアクセスすると、CloudfrontからAPI Gatewayには、 /users/.well-known/webfinger に変換される。
+  API Gatewayでは、 usersステージの /.well-known/webfinger にアクセスしたことになる。
 
 #### API Gateway
 - デフォルトのエンドポイント
